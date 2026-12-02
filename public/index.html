@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f0">
+  <meta name="description" content="استوديو لتجربة الهوية البصرية بالعربية والإنجليزية وقياس تباين ألوانها.">
+  <title>ميزان | مختبر الهوية البصرية</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">انتقل إلى مساحة العمل</a>
+  <header class="masthead">
+    <div class="page-width header-inner">
+      <div class="wordmark">
+        <span class="studio-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>ميزان</strong>
+        <span class="latin-mark" lang="en" dir="ltr">Mizan Studio</span>
+      </div>
+      <nav class="jump-links" aria-label="أقسام الاستوديو">
+        <a href="#previewTitle">المعاينة</a>
+        <a href="#contrastTitle">فحص التباين</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="workspace" class="page-width" tabindex="-1">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">مختبر الهوية البصرية<span class="title-dot" aria-hidden="true">.</span></h1>
+        <p>جرّب اسم العلامة وألوانها على ملصق بالعربية والإنجليزية، ثم افحص وضوح النص وصدّر النتيجة.</p>
+      </div>
+      <button class="primary-action" id="download" type="button">
+        <span>تنزيل الحزمة <bdi>(JSON)</bdi></span><span aria-hidden="true">↓</span>
+      </button>
+    </section>
+
+    <div class="studio-layout">
+      <div class="proof-area">
+        <section aria-labelledby="previewTitle">
+          <div class="proof-toolbar">
+            <h2 id="previewTitle">معاينة الملصق</h2>
+            <div class="preview-actions">
+              <label class="sr-only" for="view">لغة المعاينة</label>
+              <select id="view" name="view">
+                <option value="both">اللغتان معًا</option>
+                <option value="ar">العربية</option>
+                <option value="en">الإنجليزية</option>
+              </select>
+              <button id="play" type="button">تشغيل الحركة</button>
+            </div>
+          </div>
+          <div id="preview" class="proof-board">
+            <article data-card="ar" class="poster poster-ar" dir="rtl" lang="ar" aria-label="الملصق بالعربية">
+              <header class="poster-top"><span>الهوية البصرية</span><span class="register" aria-hidden="true"></span></header>
+              <div class="artwork" aria-hidden="true"><i class="sun"></i><i class="ridge ridge-back"></i><i class="ridge ridge-front"></i></div>
+              <div class="poster-bottom">
+                <p class="poster-name" data-name="ar" dir="auto">واحة</p>
+                <div class="poster-foot"><span>نموذج عربي</span><span class="ink-chips" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              </div>
+            </article>
+            <article data-card="en" class="poster poster-en" dir="ltr" lang="en" aria-label="English poster">
+              <header class="poster-top"><span>Visual identity</span><span class="register" aria-hidden="true"></span></header>
+              <div class="artwork" aria-hidden="true"><i class="sun"></i><i class="ridge ridge-back"></i><i class="ridge ridge-front"></i></div>
+              <div class="poster-bottom">
+                <p class="poster-name" data-name="en" dir="auto">Oasis</p>
+                <div class="poster-foot"><span>English proof</span><span class="ink-chips" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="contrast panel" aria-labelledby="contrastTitle">
+          <div class="contrast-intro">
+            <h2 id="contrastTitle">تباين النص</h2>
+            <p>الحد الأدنى للنص العادي هو <bdi>4.5:1</bdi> وفق <bdi>WCAG AA</bdi>.</p>
+          </div>
+          <div class="contrast-results">
+            <div class="contrast-pair"><h3>الحبر على الورق</h3><div><output id="ratioInk" dir="ltr">—</output><span id="statusInk"></span></div></div>
+            <div class="contrast-pair"><h3>لون التمييز على الورق</h3><div><output id="ratioAccent" dir="ltr">—</output><span id="statusAccent"></span></div></div>
+          </div>
+        </section>
+        <p id="notice" role="status" aria-live="polite"></p>
+      </div>
+
+      <aside class="controls panel" aria-labelledby="settingsTitle">
+        <h2 id="settingsTitle">إعدادات الهوية</h2>
+        <fieldset>
+          <legend>اسم العلامة</legend>
+          <label for="nameAr" class="field-label">بالعربية</label>
+          <input id="nameAr" name="nameAr" type="text" value="واحة" dir="rtl" maxlength="60" autocomplete="off">
+          <label for="nameEn" class="field-label">بالإنجليزية</label>
+          <input id="nameEn" name="nameEn" type="text" value="Oasis" dir="ltr" lang="en" maxlength="60" autocomplete="off">
+        </fieldset>
+        <fieldset>
+          <legend>لوحة الألوان</legend>
+          <label for="preset" class="field-label">توليفة الألوان</label>
+          <select id="preset" name="preset">
+            <option value="oasis">واحة</option>
+            <option value="ember">جمر</option>
+            <option value="cobalt">كوبالت</option>
+            <option value="custom">مخصّصة</option>
+          </select>
+          <div class="color-fields">
+            <label class="color-field" for="paper"><input type="color" id="paper" name="paper" value="#f5f1e6"><span>الورق</span><code data-hex="paper">#F5F1E6</code></label>
+            <label class="color-field" for="ink"><input type="color" id="ink" name="ink" value="#182823"><span>الحبر</span><code data-hex="ink">#182823</code></label>
+            <label class="color-field" for="accent"><input type="color" id="accent" name="accent" value="#006653"><span>لون التمييز</span><code data-hex="accent">#006653</code></label>
+          </div>
+        </fieldset>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

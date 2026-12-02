@@ -1,0 +1,12 @@
+{
+  "name": "mizan-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bilingual brand proofing studio with a shared WCAG text contrast engine.",
+  "type": "module",
+  "engines": { "node": ">=24.2.0" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
