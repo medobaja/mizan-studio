@@ -7,20 +7,76 @@
   <meta name="description" content="استوديو لتجربة الهوية البصرية بالعربية والإنجليزية وقياس تباين ألوانها.">
   <title>ميزان | مختبر الهوية البصرية</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./welcome.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
+  <svg class="brand-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="proof-left" fill-rule="evenodd" d="M6 12 56 28V92L6 76ZM16 30v6l28 9v-6zm0 15v6l18 6v-6z"/>
+      <path id="proof-right" fill-rule="evenodd" d="m64 28 50-16v64L64 92Zm12 11v6l28-9v-6zm10 12v6l18-6v-6z"/>
+      <path id="proof-pin" d="m60 2 7 7-7 7-7-7z"/>
+      <symbol id="mizan-sign" viewBox="0 0 120 96">
+        <use href="#proof-left" fill="currentColor"/><use href="#proof-right" fill="var(--second-sheet)"/><use href="#proof-pin" fill="var(--stamp)"/>
+      </symbol>
+    </defs>
+  </svg>
   <a class="skip-link" href="#workspace">انتقل إلى مساحة العمل</a>
+  <dialog id="welcomeDialog" class="entry-dialog" aria-label="الدخول إلى ميزان">
+    <section id="welcomeIntro" class="entry-layout">
+      <button id="welcomeSkip" class="entry-text entry-skip" type="button">تخطّي</button>
+      <div class="entry-lockup">
+        <svg class="proof-emblem" viewBox="0 0 120 96" aria-hidden="true" focusable="false">
+          <use class="sheet-left" href="#proof-left" fill="currentColor"/>
+          <use class="sheet-right" href="#proof-right" fill="var(--second-sheet)"/>
+          <use class="sheet-pin" href="#proof-pin" fill="var(--stamp)"/>
+        </svg>
+        <h2 class="entry-brand">ميزان</h2>
+        <span class="entry-latin" lang="en" dir="ltr">Mizan Studio</span>
+        <p class="entry-caption">جرّب هويتك بالعربية والإنجليزية.</p>
+      </div>
+      <div class="entry-actions">
+        <button id="guestStart" class="entry-primary" type="button">جرّب الاستوديو كضيف</button>
+        <div id="authChoices" class="entry-choices" hidden>
+          <button id="introLogin" class="entry-text" type="button">تسجيل الدخول</button>
+          <button id="introSignup" class="entry-text" type="button">إنشاء حساب</button>
+        </div>
+      </div>
+    </section>
+    <section id="authPanel" class="auth-layout" aria-labelledby="authTitle" hidden>
+      <button id="authBack" class="entry-text entry-skip" type="button">رجوع</button>
+      <div class="auth-card">
+        <div class="auth-wordmark" aria-hidden="true">
+          <svg class="compact-emblem" viewBox="0 0 120 96" aria-hidden="true"><use href="#mizan-sign"/></svg>ميزان <bdi lang="en">Mizan Studio</bdi>
+        </div>
+        <h2 id="authTitle">تسجيل الدخول</h2>
+        <p class="auth-purpose">احفظ هويتك في حساب على هذا الجهاز وارجع إليها لاحقًا.</p>
+        <form id="authForm" method="post">
+          <label for="username">اسم المستخدم</label>
+          <input id="username" name="username" type="text" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required>
+          <label for="password">كلمة المرور</label>
+          <input id="password" name="password" type="password" dir="ltr" autocomplete="current-password" maxlength="128" required>
+          <p id="authHint" class="auth-hint">اختر اسمًا من 3 إلى 32 حرفًا إنجليزيًا أو رقمًا. يمكنك إضافة شرطة أو شرطة سفلية بعد أول حرف أو رقم. كلمة المرور 12 حرفًا على الأقل.</p>
+          <p id="authFeedback" role="status" aria-live="polite"></p>
+          <button id="authSubmit" class="auth-submit" type="submit">تسجيل الدخول</button>
+        </form>
+        <button id="authSwitch" class="auth-switch" type="button">إنشاء حساب جديد</button>
+      </div>
+    </section>
+  </dialog>
   <header class="masthead">
     <div class="page-width header-inner">
       <div class="wordmark">
-        <span class="studio-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <svg class="compact-emblem" viewBox="0 0 120 96" aria-hidden="true"><use href="#mizan-sign"/></svg>
         <strong>ميزان</strong>
         <span class="latin-mark" lang="en" dir="ltr">Mizan Studio</span>
       </div>
       <nav class="jump-links" aria-label="أقسام الاستوديو">
         <a href="#previewTitle">المعاينة</a>
         <a href="#contrastTitle">فحص التباين</a>
+        <button id="replayWelcome" type="button">شاشة الترحيب</button>
+        <button id="accountOpen" type="button" hidden>تسجيل الدخول</button>
+        <button id="signOut" type="button" hidden>تسجيل الخروج</button>
       </nav>
     </div>
   </header>
@@ -32,7 +88,7 @@
         <p>جرّب اسم العلامة وألوانها على ملصق بالعربية والإنجليزية، ثم افحص وضوح النص وصدّر النتيجة.</p>
       </div>
       <button class="primary-action" id="download" type="button">
-        <span>تنزيل الحزمة <bdi>(JSON)</bdi></span><span aria-hidden="true">↓</span>
+        <span>تنزيل الحزمة <bdi>(JSON)</bdi></span>
       </button>
     </section>
 
@@ -48,10 +104,16 @@
                 <option value="ar">العربية</option>
                 <option value="en">الإنجليزية</option>
               </select>
+              <label class="sr-only" for="motionType">نوع حركة الملصق</label>
+              <select id="motionType" name="motionType">
+                <option value="rise">شروق</option>
+                <option value="sweep">كشف جانبي</option>
+                <option value="stamp">طبعة حبر</option>
+              </select>
               <button id="play" type="button">تشغيل الحركة</button>
             </div>
           </div>
-          <div id="preview" class="proof-board">
+          <div id="preview" class="proof-board" data-motion="rise">
             <article data-card="ar" class="poster poster-ar" dir="rtl" lang="ar" aria-label="الملصق بالعربية">
               <header class="poster-top"><span>الهوية البصرية</span><span class="register" aria-hidden="true"></span></header>
               <div class="artwork" aria-hidden="true"><i class="sun"></i><i class="ridge ridge-back"></i><i class="ridge ridge-front"></i></div>
@@ -107,6 +169,14 @@
             <label class="color-field" for="accent"><input type="color" id="accent" name="accent" value="#006653"><span>لون التمييز</span><code data-hex="accent">#006653</code></label>
           </div>
         </fieldset>
+        <section id="accountTools" class="account-tools" aria-label="الهوية المحفوظة في الحساب" hidden>
+          <h3>الهوية المحفوظة</h3>
+          <div class="saved-actions">
+            <button id="saveKit" type="button">حفظ في حسابي</button>
+            <button id="loadKit" type="button">استرجاع المحفوظة</button>
+          </div>
+          <p id="accountStatus" role="status" aria-live="polite"></p>
+        </section>
       </aside>
     </div>
   </main>

@@ -1,4 +1,5 @@
 import { compileKit, presets } from './kit.js';
+import { initWelcome } from './welcome.js';
 
 const byId = id => document.getElementById(id);
 const colors = ['paper', 'ink', 'accent'];
@@ -10,6 +11,7 @@ const notice = byId('notice');
 const download = byId('download');
 let motionTimer;
 let exporting = false;
+let guestDraft = true;
 
 function values() {
   return Object.fromEntries(fields.map(field => [field, byId(field).value]));
@@ -21,7 +23,12 @@ function restore() {
     const draft = JSON.parse(localStorage.getItem(draftKey));
     if (draft) saved = compileKit(draft);
   } catch { /* The editor also works with browser storage disabled. */ }
-  for (const field of fields) byId(field).value = saved[field];
+  setDraft(saved);
+}
+
+function setDraft(draft) {
+  for (const field of fields) byId(field).value = draft[field];
+  update();
 }
 
 function update() {
@@ -52,7 +59,9 @@ function update() {
     compileKit(current);
     download.disabled = exporting;
     notice.textContent = '';
-    try { localStorage.setItem(draftKey, JSON.stringify(current)); } catch { /* Optional draft. */ }
+    if (guestDraft) {
+      try { localStorage.setItem(draftKey, JSON.stringify(current)); } catch { /* Optional draft. */ }
+    }
   } catch {
     download.disabled = true;
     notice.textContent = 'أدخل اسمًا صالحًا في كل لغة لتصدير الحزمة.';
@@ -80,7 +89,8 @@ function changeView() {
 }
 byId('view').addEventListener('change', changeView);
 
-byId('play').addEventListener('click', () => {
+function playMotion() {
+  preview.dataset.motion = byId('motionType').value;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     notice.textContent = 'الحركة مخفّضة حسب إعدادات جهازك.';
     return;
@@ -90,7 +100,9 @@ byId('play').addEventListener('click', () => {
   void preview.offsetWidth;
   preview.classList.add('is-playing');
   motionTimer = setTimeout(() => preview.classList.remove('is-playing'), 1600);
-});
+}
+byId('play').addEventListener('click', playMotion);
+byId('motionType').addEventListener('change', playMotion);
 
 download.addEventListener('click', async () => {
   const draft = values();
@@ -129,4 +141,9 @@ download.addEventListener('click', async () => {
 
 restore();
 changeView();
-update();
+initWelcome({
+  readDraft: values,
+  setDraft,
+  restoreGuest: restore,
+  setUser(user) { guestDraft = !user; }
+});

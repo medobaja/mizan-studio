@@ -45,18 +45,6 @@ a { color: inherit; text-underline-offset: 4px; }
 .wordmark { gap: 10px; }
 .wordmark strong { font-size: 1.58rem; letter-spacing: -.035em; }
 .latin-mark { color: var(--quiet); font-size: .78rem; font-weight: 650; padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
-.studio-mark {
-  display: flex;
-  direction: ltr;
-  gap: 2px;
-  width: 34px;
-  height: 31px;
-  align-items: center;
-  transform: skewY(-18deg);
-}
-.studio-mark i { height: 19px; flex: 1; background: var(--studio); border-radius: 9px 9px 1px 1px; }
-.studio-mark i:nth-child(2) { height: 25px; }
-.studio-mark i:nth-child(3) { height: 31px; }
 .jump-links { gap: clamp(14px, 2.8vw, 44px); }
 .jump-links a { color: var(--quiet); text-decoration: none; font-size: .89rem; font-weight: 650; padding-block: 10px; }
 .jump-links a:hover { color: var(--studio); text-decoration: underline; }

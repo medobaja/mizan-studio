@@ -16,6 +16,16 @@ npm start
 
 افتح [المحرّر المحلي](http://127.0.0.1:4173/). ابدأ بتوليفة «واحة»، واكتب اسمك باللغتين. اجعل لون الحبر قريبًا من لون الورق لترى نتيجة التباين تتغيّر. بعد اختيار الألوان اضغط **تنزيل الحزمة**.
 
+## الحركة والحساب
+
+عند أول زيارة في التبويب تلتقي ورقتان لتشكّلا علامة ميزان، في إشارة إلى معاينة الهوية بالعربية والإنجليزية. اختر **تخطّي** للدخول إلى المحرّر، أو **إنشاء حساب** لحفظ نسخة من هويتك على هذا الخادم. في معاينة الملصق جرّب **شروق** و**كشف جانبي** و**طبعة حبر**، ثم أعد تشغيل الحركة التي تعجبك. يتبع ميزان إعداد تقليل الحركة في الجهاز.
+
+تتيح تجربة الضيف التعديل والتصدير. عند تسجيل الدخول، يمكنك حفظ الهوية الحالية في حسابك أو فتح آخر نسخة حفظتها. يعيد تسجيل الخروج مسودّة الضيف في هذا المتصفح.
+
+<img src="docs/welcome.png" width="260" alt="شاشة ترحيب ميزان على الهاتف وفيها خيارات الدخول وإنشاء حساب والمتابعة كضيف">
+
+[شاهد حركة التقاء الورقتين](docs/welcome-motion.gif)
+
 ## What the export contains
 
 - The two brand names and three normalized hex colors for paper, ink, and accent.
@@ -24,9 +34,9 @@ npm start
 
 ## How it works
 
-The editor stores the most recent valid draft in the browser’s local storage. Each poster has an explicit writing direction. Motion is user-triggered and respects the device’s reduced-motion preference.
+The editor keeps the most recent valid guest draft in browser storage. Signed-in edits stay in memory until the user saves them. The Node service stores one saved identity per account in the Git-ignored `.local/accounts.sqlite`. Passwords are hashed using scrypt with individual salts. Sessions use expiring HttpOnly cookies and server-side token digests. Accounts belong to this local server.
 
-The local Node server serves the editor and a stateless `POST /api/kit` endpoint. When served as static files, the editor uses the same compilation function in the browser. All asset URLs are relative, so the editor can also be served from a subdirectory.
+The local Node server serves the editor and a stateless `POST /api/kit` export endpoint alongside the account endpoints. When served as static files, the guest editor uses the same compilation function in the browser. All asset URLs are relative, so the guest experience can also be served from a subdirectory.
 
 | Component | Responsibility |
 | --- | --- |
