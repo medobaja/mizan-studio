@@ -4,6 +4,8 @@
 
 An Arabic-first brand proofing tool. Compare an Arabic and an English poster side by side, check text contrast, and export a JSON handoff containing the approved palette, contrast results, and ready-to-use CSS variables.
 
+**[Try the live demo](https://medobaja.github.io/mizan-studio/)** · [جرّب النسخة المباشرة](https://medobaja.github.io/mizan-studio/). The demo is the guest editor, which runs fully in the browser. Accounts need the local server.
+
 ![Arabic editor showing the Oasis palette on two posters in Arabic and English](docs/preview.png)
 
 ## جرّبه على جهازك
@@ -15,6 +17,16 @@ npm start
 ```
 
 افتح [المحرّر المحلي](http://127.0.0.1:4173/). ابدأ بتوليفة «واحة»، واكتب اسمك باللغتين. اجعل لون الحبر قريبًا من لون الورق لترى نتيجة التباين تتغيّر. بعد اختيار الألوان اضغط **تنزيل الحزمة**.
+
+## Run it locally
+
+Requires Node.js 24.2 or newer. There are no packages to install.
+
+```sh
+npm start
+```
+
+Open the [local editor](http://127.0.0.1:4173/), keep the Oasis preset, and type a brand name in both languages. Move the ink color close to the paper color to watch the contrast check fail. When the colors pass, press **تنزيل الحزمة** (Download kit).
 
 ## الحركة والحساب
 
@@ -67,3 +79,7 @@ npm test
 ```
 
 The HTTP integration tests start a temporary server on the loopback interface. The sample artwork is drawn in CSS. The app loads its code and assets from the same origin.
+
+## License
+
+[MIT](LICENSE)

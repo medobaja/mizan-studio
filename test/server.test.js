@@ -53,6 +53,7 @@ test('serves only the public allowlist and advertises supported methods', async 
   assert.match(response.headers.get('content-type'), /text\/javascript/);
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
   assert.match(response.headers.get('content-security-policy'), /script-src 'self'/);
+  assert.doesNotMatch(response.headers.get('content-security-policy'), /unsafe-inline/);
   assert.equal((await fetch(base + '/package.json')).status, 404);
   const staticMethod = await fetch(base + '/kit.js', { method: 'POST' });
   assert.equal(staticMethod.status, 405);
