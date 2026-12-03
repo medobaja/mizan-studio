@@ -14,11 +14,11 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 0; }
 [hidden] { display: none !important; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button, select, input[type="color"] { cursor: pointer; }
 button, input, select { border-radius: 5px; }
 button { font-weight: 700; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -199,3 +199,19 @@ input[type="color"]::-moz-color-swatch { border: 0; border-radius: 2px; }
   .preview-actions { gap: 4px; }
   .preview-actions select, .preview-actions button { padding-inline: 4px; }
 }
+.suggest textarea { display: block; width: 100%; min-height: 78px; resize: vertical; border: 1px solid #adb6a9; border-radius: 5px; background: #fff; padding: 7px 9px; line-height: 1.6; }
+#suggestSubmit { margin-top: 8px; min-height: 38px; border: 1px solid var(--studio); background: var(--studio); color: #fff; padding: 5px 12px; font-size: .875rem; }
+#suggestSubmit:hover { background: #18412f; }
+#suggestStatus { margin: 8px 0 0; font-size: .85rem; color: var(--quiet); line-height: 1.7; overflow-wrap: anywhere; }
+#suggestStatus:empty { display: none; }
+.suggestions { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.suggestions:empty { display: none; }
+.suggestion { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 1px 10px; width: 100%; padding: 9px; border: 1px solid var(--line); background: #fff; text-align: start; font-weight: 400; }
+.suggestion:hover { background: #f1f4ec; border-color: #acb5a8; }
+.suggestion .swatches { grid-row: span 4; display: flex; }
+.swatches i { width: 16px; height: 44px; border: 1px solid rgb(0 0 0 / .14); }
+.swatches i + i { border-inline-start: 0; }
+.suggestion strong { font-size: .9rem; }
+.suggestion span, .suggestion em { font-size: .8rem; color: var(--quiet); line-height: 1.6; }
+.suggestion small { justify-self: start; color: var(--quiet); font: .72rem/1.5 Consolas, monospace; }
+.suggestion em { font-style: normal; color: var(--studio); font-weight: 650; }

@@ -4,7 +4,7 @@
 
 An Arabic-first brand proofing tool. Compare an Arabic and an English poster side by side, check text contrast, and export a JSON handoff containing the approved palette, contrast results, and ready-to-use CSS variables.
 
-**[Try the live demo](https://medobaja.github.io/mizan-studio/)** · [جرّب النسخة المباشرة](https://medobaja.github.io/mizan-studio/). The demo is the guest editor, which runs fully in the browser. Accounts need the local server.
+**[Try the live demo](https://medobaja.github.io/mizan-studio/)** · [جرّب النسخة المباشرة](https://medobaja.github.io/mizan-studio/). The demo is the guest editor, which runs fully in the browser. Accounts and [AI palette suggestions](#ai-palette-suggestions) need the local server.
 
 ![Arabic editor showing the Oasis palette on two posters in Arabic and English](docs/preview.png)
 
@@ -27,6 +27,35 @@ npm start
 ```
 
 Open the [local editor](http://127.0.0.1:4173/), keep the Oasis preset, and type a brand name in both languages. Move the ink color close to the paper color to watch the contrast check fail. When the colors pass, press **تنزيل الحزمة** (Download kit).
+
+## AI palette suggestions
+
+صِف علامتك في جملة، فيقترح Gemini ثلاث لوحات ألوان. لا يصل إلى الشاشة إلا ما يجتاز فحص التباين في ميزان، وما يفشل يعود إلى النموذج مع النسب المقيسة ليصحّحه.
+
+Describe the brand in a sentence and Gemini proposes three palettes. The model only proposes. Every palette goes through the same WCAG engine as the editor, and only palettes where ink and accent both reach 4.5:1 against paper reach the screen. When a palette fails, the server sends it back with the measured ratios and asks for a replacement, for up to three rounds.
+
+```text
+brief ─► Gemini (JSON schema) ─► WCAG engine ─► pass ─► editor
+                                      │
+                                      └─ fail: measured ratios go back to Gemini (up to 3 rounds)
+```
+
+<img src="docs/ai-suggestions.png" width="720" alt="Editor showing three AI palette suggestions for a luxury gold jewellery brand, each with its contrast ratios. One is marked as fixed by the model after the engine rejected it. The first suggestion is applied to both posters.">
+
+To turn it on, copy `.env.example` to `.env`, add a free key from [Google AI Studio](https://aistudio.google.com/apikey), and run `npm start`. The key stays on the local server and never reaches the browser. The live demo has no server, so it shows a short note in place of the form.
+
+### Eval
+
+`npm run eval` sends eight fixed briefs to the model and counts passing palettes. Several briefs pull toward pale or glowing colors on purpose, because that is where contrast usually breaks. One run with `gemini-3.5-flash-lite`:
+
+| Measure | Result |
+| --- | --- |
+| Passing palettes from the first reply | 17/24 (71%) |
+| Passing palettes after the repair loop | 24/24 (100%) |
+| Model calls | 12 for 8 briefs |
+| Average time per brief | 5.4 s |
+
+The luxury gold brief failed all three palettes on the first reply and passed all three after one repair round. The model samples its answers, so numbers change a little between runs. The unit tests use a scripted model, so `npm test` needs no key and no network.
 
 ## الحركة والحساب
 
@@ -55,7 +84,9 @@ The local Node server serves the editor and a stateless `POST /api/kit` export e
 | [Editor](public/app.js) | Preview, local draft, motion and download |
 | [Kit engine](public/kit.js) | Input validation, relative luminance, contrast and CSS output |
 | [Local API](server.js) | Loopback-only HTTP service, 4 KiB body limit, explicit public file list and security headers |
-| [Tests](test/) | Engine behavior and HTTP integration |
+| [AI suggester](suggest.js) | Gemini client with a JSON schema, WCAG gate, repair loop and output cleanup |
+| [Suggestion panel](public/ai.js) | Brief form and palette cards that apply colors to the editor |
+| [Tests](test/) | Engine behavior, HTTP integration and the suggestion loop with a scripted model |
 
 ### Try the API
 

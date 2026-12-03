@@ -169,6 +169,16 @@
             <label class="color-field" for="accent"><input type="color" id="accent" name="accent" value="#006653"><span>لون التمييز</span><code data-hex="accent">#006653</code></label>
           </div>
         </fieldset>
+        <fieldset class="suggest">
+          <legend>اقتراح بالذكاء الاصطناعي</legend>
+          <form id="suggestForm">
+            <label for="brief" class="field-label">صف علامتك في جملة أو جملتين</label>
+            <textarea id="brief" name="brief" rows="3" maxlength="400" dir="auto" required placeholder="مقهى هادئ في بنغازي يقدّم القهوة المختصة"></textarea>
+            <button id="suggestSubmit" type="submit">اقترح ثلاث لوحات</button>
+          </form>
+          <p id="suggestStatus" role="status" aria-live="polite"></p>
+          <ul id="suggestions" class="suggestions"></ul>
+        </fieldset>
         <section id="accountTools" class="account-tools" aria-label="الهوية المحفوظة في الحساب" hidden>
           <h3>الهوية المحفوظة</h3>
           <div class="saved-actions">

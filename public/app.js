@@ -1,5 +1,6 @@
 import { compileKit, presets } from './kit.js';
 import { initWelcome } from './welcome.js';
+import { initSuggestions } from './ai.js';
 
 const byId = id => document.getElementById(id);
 const colors = ['paper', 'ink', 'accent'];
@@ -146,4 +147,12 @@ initWelcome({
   setDraft,
   restoreGuest: restore,
   setUser(user) { guestDraft = !user; }
+});
+initSuggestions({
+  readDraft: values,
+  applyColors(palette) {
+    for (const color of colors) byId(color).value = palette[color].toLowerCase();
+    update();
+    playMotion();
+  }
 });
